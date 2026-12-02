@@ -51,7 +51,15 @@ dotnet run --project src/Enrollora.Api
 
 Open the Swagger URL printed by the application (typically `/swagger` in Development).
 
-## 4. Authentication workflow
+## 4. Run the backend tests
+
+From the solution folder:
+
+```bash
+dotnet test
+```
+
+## 5. Authentication workflow
 
 ### Student registration
 
@@ -87,7 +95,7 @@ Copy the returned token and use Swagger's **Authorize** action with `Bearer <tok
 
 The student can log in only after an administrator approves the registration.
 
-## 5. API endpoint and authorization matrix
+## 6. API endpoint and authorization matrix
 
 | Method | Endpoint | Access | Purpose |
 |---|---|---|---|
@@ -120,7 +128,7 @@ The student can log in only after an administrator approves the registration.
 
 Student identity for profile, enrollment, and cancellation operations is read from the validated JWT claim. The API does not accept a client-supplied StudentId for those operations.
 
-## 6. Filtering, sorting and pagination
+## 7. Filtering, sorting and pagination
 
 All list endpoints return a `PagedResult<T>` with `items`, `pageNumber`, `pageSize`, `totalRecords`, and `totalPages`. Page size is capped at 100.
 
@@ -158,7 +166,7 @@ Supported filters: `search` (student name/email), `courseId`, `status`, `fromDat
 
 Enum query values can be supplied by name, for example `Pending`, `Approved`, `Rejected`, `Active`, and `Cancelled`.
 
-## 7. Enrollment and cancellation rules
+## 8. Enrollment and cancellation rules
 
 - Only approved students can enroll.
 - Inactive courses cannot receive new enrollments.
@@ -172,7 +180,7 @@ Enum query values can be supplied by name, for example `Pending`, `Approved`, `R
 - Course deletion is implemented as deactivation to preserve enrollment history.
 - A student with enrollment history cannot be hard-deleted.
 
-## 8. Important implementation notes
+## 9. Important implementation notes
 
 - DTOs are used for request/response contracts; password hashes are never returned.
 - Passwords are stored as ASP.NET Core password hashes.
@@ -182,7 +190,7 @@ Enum query values can be supplied by name, for example `Pending`, `Approved`, `R
 - Global exception middleware returns Problem Details-style JSON responses.
 - The API enables Angular development requests from `http://localhost:4200`.
 
-## 9. Suggested Angular integration
+## 10. Suggested Angular integration
 
 1. Register and login screens.
 2. Store the JWT using an appropriate client-side strategy.
@@ -191,7 +199,7 @@ Enum query values can be supplied by name, for example `Pending`, `Approved`, `R
 5. Build Admin pages for approvals, students, courses, enrollments, cancellation requests and dashboard.
 6. Build Student pages for profile, course catalogue, enrollments and cancellation requests.
 
-## 10. Production hardening before deployment
+## 11. Production hardening before deployment
 
 - Replace the development JWT key and seeded admin password.
 - Move secrets to environment variables / a secret store.
