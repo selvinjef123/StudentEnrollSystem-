@@ -1,16 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EnrollmentList } from './enrollment-list';
+import { vi } from 'vitest';
+import { of } from 'rxjs';
+import { EnrollmentService } from '../../enrollment.service';
+import { EnrollmentListComponent } from './enrollment-list';
 
-describe('EnrollmentList', () => {
-  let component: EnrollmentList;
-  let fixture: ComponentFixture<EnrollmentList>;
+describe('EnrollmentListComponent', () => {
+  let component: EnrollmentListComponent;
+  let fixture: ComponentFixture<EnrollmentListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EnrollmentList],
+      imports: [EnrollmentListComponent],
+      providers: [{ provide: EnrollmentService, useValue: { getEnrollments: vi.fn() } }],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(EnrollmentList);
+    const service = TestBed.inject(EnrollmentService) as unknown as { getEnrollments: ReturnType<typeof vi.fn> };
+    service.getEnrollments.mockReturnValue(of({ items: [], totalRecords: 0, totalPages: 0, pageNumber: 1, pageSize: 10 }));
+    fixture = TestBed.createComponent(EnrollmentListComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
